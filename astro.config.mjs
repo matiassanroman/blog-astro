@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://sanroman-matias.vercel.app",
+  site: "https://matias-sanroman.vercel.app",
   redirects: {
     // Versión anterior (duplicada) del artículo de Spark
     "/articles/article/first-post":
