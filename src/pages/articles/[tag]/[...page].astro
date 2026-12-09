@@ -1,18 +1,19 @@
 ---
-import { getAllTags, getCollectionForTag } from "@/utils/functions";
+import { getAllTags, getCollectionForTag, tagSlug } from "@/utils/functions";
 import type { GetStaticPaths } from "astro";
 import LayoutPagination from "@/layouts/LayoutPagination.astro";
 import ContentList from "@/components/content/ContentList.astro";
 import { getDescription } from "@/utils/functions";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const tags = (await getAllTags()).map((tag) => tag.toLowerCase());
+  const tags = await getAllTags();
 
   const paths = [];
   for (const tag of tags) {
     const postsForTag = await getCollectionForTag(tag);
     const paginatedPaths = paginate(postsForTag, {
-      params: { tag },
+      params: { tag: tagSlug(tag) },
+      props: { tagName: tag },
       pageSize: 6,
     });
     paths.push(...paginatedPaths);
@@ -21,7 +22,7 @@ export const getStaticPaths = (async ({ paginate }) => {
   return paths;
 }) satisfies GetStaticPaths;
 
-const { page } = Astro.props;
+const { page, tagName } = Astro.props;
 
 const articles = page.data.map((article) => ({
   image: article.data.image,
@@ -34,13 +35,10 @@ const articles = page.data.map((article) => ({
 ---
 
 <LayoutPagination
-  title=`Artículos sobre: ${page.url.current.split("/")[2]}`
+  title={`Artículos sobre: ${tagName}`}
   prevUrl={page.url.prev}
-  ,
   nextUrl={page.url.next}
-  ,
   currentPage={page.currentPage}
-  ,
   lastPage={page.lastPage}
 >
   <ContentList data={articles} type="article" showFull={true} />

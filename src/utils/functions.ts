@@ -12,10 +12,19 @@ export async function getAllTags() {
   );
 }
 
+// Convierte una etiqueta en un segmento de URL seguro: "GitHub Actions" -> "github-actions"
+export const tagSlug = (tag: string) =>
+  tag
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export async function getCollectionForTag(tag: string) {
   return (
     await getCollection("articulo", ({ data }) =>
-      data.tags.map((tagItem) => tagItem.toLowerCase()).includes(tag)
+      data.tags.some((tagItem) => tagSlug(tagItem) === tagSlug(tag))
     )
   ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
