@@ -1,4 +1,5 @@
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { ContentItem } from "@/utils/types/content";
 
 export async function getAllTags() {
   const posts = await getCollection("articulo");
@@ -40,3 +41,15 @@ export const getDescription = (content: string, length = 100) => {
       .slice(0, length) + "..."
   );
 };
+
+// Datos de un artículo para mostrarlo en una tarjeta
+export const articleToContentItem = (
+  article: CollectionEntry<"articulo">
+): ContentItem => ({
+  image: article.data.image,
+  title: article.data.title,
+  pubDate: article.data.pubDate,
+  description: article.data.description ?? getDescription(article.body),
+  tags: article.data.tags,
+  articleHref: article.slug,
+});

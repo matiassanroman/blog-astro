@@ -11,10 +11,16 @@ const posts = (await getCollection("articulo"))
 
 type Props = CollectionEntry<"articulo">["data"];
 
-const { title, image, pubDate, tags } = Astro.props;
+const { title, description, image, pubDate, tags } = Astro.props;
 ---
 
-<Layout title={title}>
+<Layout
+  title={title}
+  description={description}
+  image={image}
+  type="article"
+  publishedTime={pubDate}
+>
   <!-- Encabezado -->
   <div class="bg-gray-900 text-white py-8 sm:py-6">
     <div class="mx-auto max-w-screen-lg px-6 sm:px-4 md:pl-8">

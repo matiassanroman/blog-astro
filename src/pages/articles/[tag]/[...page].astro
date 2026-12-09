@@ -1,9 +1,13 @@
 ---
-import { getAllTags, getCollectionForTag, tagSlug } from "@/utils/functions";
+import {
+  articleToContentItem,
+  getAllTags,
+  getCollectionForTag,
+  tagSlug,
+} from "@/utils/functions";
 import type { GetStaticPaths } from "astro";
 import LayoutPagination from "@/layouts/LayoutPagination.astro";
 import ContentList from "@/components/content/ContentList.astro";
-import { getDescription } from "@/utils/functions";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const tags = await getAllTags();
@@ -24,18 +28,12 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page, tagName } = Astro.props;
 
-const articles = page.data.map((article) => ({
-  image: article.data.image,
-  title: article.data.title,
-  pubDate: article.data.pubDate,
-  description: getDescription(article.body),
-  tags: article.data.tags,
-  articleHref: `${article.slug}`,
-}));
+const articles = page.data.map(articleToContentItem);
 ---
 
 <LayoutPagination
   title={`Artículos sobre: ${tagName}`}
+  description={`Artículos etiquetados con ${tagName}.`}
   prevUrl={page.url.prev}
   nextUrl={page.url.next}
   currentPage={page.currentPage}

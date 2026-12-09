@@ -1,5 +1,6 @@
 ---
 title: "SMEvolutionSport: gestión de socios, pagos y actividades de un gimnasio"
+description: "Aplicación web para la gestión de socios, pagos y actividades de un gimnasio."
 pubDate: "2026-12-09"
 image: "/projectImage/smevolution-sport.png"
 tags: ["Next.js", "TypeScript", "PostgreSQL", "PWA"]

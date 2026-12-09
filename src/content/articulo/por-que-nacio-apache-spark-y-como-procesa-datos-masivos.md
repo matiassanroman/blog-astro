@@ -1,5 +1,6 @@
 ---
 title: "¿Por qué nació Apache Spark y cómo procesa datos masivos?"
+description: "Por qué surgió Apache Spark, cómo reparte los datos entre las máquinas de un clúster y en qué se diferencia de MapReduce, con un ejemplo paso a paso."
 pubDate: "2025-09-21"
 image: "/articlesImages/blog-placeholder-1.jpg"
 tags: ["BigData", "Spark"]

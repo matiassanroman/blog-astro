@@ -1,5 +1,6 @@
 ---
 title: "Habit Check: app para seguir hábitos diarios"
+description: "Aplicación para crear y gestionar hábitos diarios, registrar tus avances y visualizar tu progreso de forma sencilla."
 pubDate: "2026-12-09"
 image: "/projectImage/habit-check.png"
 tags: ["React Native", "Expo", "JavaScript"]
