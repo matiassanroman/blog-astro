@@ -11,13 +11,12 @@ const posts = (await getCollection("articulo"))
 
 type Props = CollectionEntry<"articulo">["data"];
 
-const { title, description, image, pubDate, tags } = Astro.props;
+const { title, description, pubDate, tags } = Astro.props;
 ---
 
 <Layout
   title={title}
   description={description}
-  image={image}
   type="article"
   publishedTime={pubDate}
 >
@@ -53,11 +52,6 @@ const { title, description, image, pubDate, tags } = Astro.props;
         class="group basis-2/3 md:border-r md:pr-6 md:pl-4"
       >
         <article>
-          <img
-            src={image}
-            alt="Articulo Featured Image"
-            class="mb-8 h-48 w-full rounded-lg object-cover shadow-sm"
-          />
           <div class="prose prose-gray max-w-none lg:prose-lg sm:prose-sm">
             <slot />
           </div>

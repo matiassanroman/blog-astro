@@ -1,5 +1,4 @@
 export interface ContentItem {
-  image: string;
   title: string;
   description: string;
   pubDate?: Date;

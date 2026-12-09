@@ -2,7 +2,6 @@
 title: "Portfolio Website: este sitio, hecho con Astro"
 description: "Portfolio personal con mi experiencia profesional, proyectos personales y artículos sobre desarrollo de software y tecnologías que exploro y utilizo."
 pubDate: "2026-12-09"
-image: "/projectImage/blog.png"
 tags: ["Astro", "Tailwind CSS", "TypeScript"]
 ---
 

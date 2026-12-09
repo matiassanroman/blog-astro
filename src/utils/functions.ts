@@ -46,7 +46,6 @@ export const getDescription = (content: string, length = 100) => {
 export const articleToContentItem = (
   article: CollectionEntry<"articulo">
 ): ContentItem => ({
-  image: article.data.image,
   title: article.data.title,
   pubDate: article.data.pubDate,
   description: article.data.description ?? getDescription(article.body),

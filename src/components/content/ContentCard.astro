@@ -1,6 +1,7 @@
 ---
 import type { ContentItem } from "@/utils/types/content";
 import FormattedDate from "@/components/FormattedDate.astro";
+import Cover from "@/components/content/Cover.astro";
 
 interface Props {
   data: ContentItem;
@@ -13,13 +14,7 @@ const { data, type } = Astro.props;
 <article
   class="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
 >
-  <div class="overflow-hidden">
-    <img
-      src={data.image}
-      alt={`Captura de ${data.title}`}
-      class="h-full w-full object-cover transition-transform duration-300"
-    />
-  </div>
+  <Cover title={data.title} tags={data.tags} colorKey={data.articleHref} />
 
   <div class="flex flex-1 flex-col p-6">
     <h3
