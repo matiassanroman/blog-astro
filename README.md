@@ -1,48 +1,53 @@
-# Astro Starter Kit: Basics
+# Matias San Roman · Portfolio y blog
+
+Mi sitio personal: experiencia, proyectos y artículos sobre desarrollo de software.
+
+**https://matias-sanroman.vercel.app**
+
+## Tecnologías
+
+- [Astro](https://astro.build) con content collections para los artículos (Markdown)
+- Tailwind CSS y `@tailwindcss/typography`
+- Sitemap y RSS generados en el build
+- Desplegado en Vercel
+
+## Desarrollo
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # genera el sitio en ./dist
+npm run preview   # sirve el build localmente
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Estructura
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```
+src/
+├── content/articulo/   # Artículos en Markdown
+├── components/         # Componentes (home, experiencia, cards, etc.)
+├── layouts/
+├── pages/              # Rutas: inicio, experiencia, proyectos, artículos, 404, RSS
+└── utils/data/         # Datos del sitio: proyectos, experiencia, menú
+public/
+├── projects/           # Capturas de las portadas de proyectos
+└── files/              # CV en PDF
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Agregar contenido
 
-## 🧞 Commands
+**Un artículo:** crear `src/content/articulo/<slug>.md` con este encabezado:
 
-All commands are run from the root of the project, from a terminal:
+```md
+---
+title: "Título del artículo"
+description: "Resumen corto que se ve en la card y al compartir."
+pubDate: "2026-01-31"
+tags: ["Spark", "BigData"]
+---
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Las imágenes del artículo van en `public/` y se usan con `![descripción](/ruta.png)`.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+**Un proyecto:** agregarlo en `src/utils/data/project.ts`. Las capturas de la portada van en
+`public/projects/` (en WebP, ~800 px de ancho para navegador o ~320 px para teléfono).
