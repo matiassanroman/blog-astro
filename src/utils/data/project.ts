@@ -56,7 +56,7 @@ export const projects: Project[] = [
     cover: {
       frame: "browser",
       images: [{ src: "/projects/smart-expenses.webp", alt: "Planilla de Google Sheets con gastos clasificados por fecha, categoría e importe" }],
-      flow: ["Gmail", "GitHub Actions", "Google Sheets"],
+      flow: ["Gmail", "Python", "Google Sheets"],
     },
   },
 
