@@ -1,4 +1,6 @@
 ---
+import { coverColor } from "@/utils/coverColor";
+
 // Portada de las cards: hace de título. "Nombre: subtítulo" se muestra
 // con el nombre grande y el subtítulo debajo, más chico.
 interface Props {
@@ -9,20 +11,7 @@ interface Props {
 
 const { title, colorKey = title } = Astro.props;
 
-const palette = [
-  "#10b981", // verde
-  "#eab308", // amarillo
-  "#3b82f6", // azul
-  "#f97316", // naranja
-  "#a855f7", // violeta
-  "#ec4899", // rosa
-  "#06b6d4", // celeste
-  "#ef4444", // rojo
-];
-
-// La misma clave siempre da el mismo color
-const hash = [...colorKey].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 2);
-const color = palette[hash % palette.length];
+const color = coverColor(colorKey);
 
 const [name, ...rest] = title.split(":");
 const subtitle = rest.join(":").trim();

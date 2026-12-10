@@ -1,9 +1,19 @@
+// Portada de la card: capturas reales dentro de un marco de navegador o de
+// teléfono. Las imágenes van en public/projects/.
+export interface ProjectCover {
+  frame: "browser" | "phone";
+  images: { src: string; alt: string }[];
+  // Pasos que se muestran sobre la captura (para procesos automáticos)
+  flow?: string[];
+}
+
 export interface Project {
   title: string;
   description: string;
   tags: string[];
   href: string;
   articleHref: string;
+  cover: ProjectCover;
 }
 
 export const projects: Project[] = [
@@ -14,6 +24,13 @@ export const projects: Project[] = [
     tags: ["React Native", "Expo", "JavaScript"],
     href: "https://github.com/matiassanroman/habitus",
     articleHref: "habit-check",
+    cover: {
+      frame: "phone",
+      images: [
+        { src: "/projects/habit-check-6.webp", alt: "Lista de hábitos creados con los días de la semana y la racha" },
+        { src: "/projects/habit-check-1.webp", alt: "Pantalla de hoy con el calendario semanal y los hábitos del día" },
+      ],
+    },
   },
 
   {
@@ -23,6 +40,10 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "PostgreSQL", "PWA"],
     href: "https://smevolutionsport.ar",
     articleHref: "smevolution-sport",
+    cover: {
+      frame: "browser",
+      images: [{ src: "/projects/smevolution-sport.webp", alt: "Inicio de SMEvolutionSport con accesos a profesores, noticias, rutinas y artículos" }],
+    },
   },
 
   {
@@ -32,6 +53,11 @@ export const projects: Project[] = [
     tags: ["Python", "GitHub Actions", "Gmail", "Google Sheets"],
     href: "https://github.com/matiassanroman/smart_expenses",
     articleHref: "smart-expenses",
+    cover: {
+      frame: "browser",
+      images: [{ src: "/projects/smart-expenses.webp", alt: "Planilla de Google Sheets con gastos clasificados por fecha, categoría e importe" }],
+      flow: ["Gmail", "GitHub Actions", "Google Sheets"],
+    },
   },
 
   {
@@ -41,5 +67,9 @@ export const projects: Project[] = [
     tags: ["Astro", "Tailwind CSS", "TypeScript"],
     href: "https://github.com/matiassanroman/blog-astro",
     articleHref: "portfolio-website",
+    cover: {
+      frame: "browser",
+      images: [{ src: "/projects/portfolio-website.webp", alt: "Inicio de este sitio" }],
+    },
   },
 ];

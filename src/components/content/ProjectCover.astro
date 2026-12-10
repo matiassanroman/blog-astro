@@ -1,0 +1,84 @@
+---
+import type { ProjectCover } from "@/utils/data/project";
+import { coverColor } from "@/utils/coverColor";
+
+// Portada de proyecto: capturas reales en un marco de navegador o de
+// teléfono, sobre un fondo con el color del proyecto.
+interface Props {
+  cover: ProjectCover;
+  colorKey: string;
+}
+
+const { cover, colorKey } = Astro.props;
+const color = coverColor(colorKey);
+const [main, second] = cover.images;
+---
+
+<div
+  class="relative aspect-video overflow-hidden"
+  style={`background: linear-gradient(135deg, ${color} 0%, #111827 85%);`}
+>
+  {
+    cover.flow && (
+      <ol class="absolute inset-x-0 top-3 z-10 flex items-center justify-center gap-1 px-2 text-[10px] font-medium sm:gap-1.5 sm:text-[11px] text-white">
+        {cover.flow.map((step, i) => (
+          <li class="flex items-center gap-1 whitespace-nowrap sm:gap-1.5">
+            {i > 0 && <span aria-hidden="true" class="text-white/70">→</span>}
+            <span class="rounded-full bg-gray-900/70 px-2 py-1 ring-1 ring-white/20">
+              {step}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    cover.frame === "browser" && (
+      <div
+        class:list={[
+          "absolute inset-x-[7%] bottom-0 overflow-hidden rounded-t-lg bg-white shadow-2xl",
+          cover.flow ? "top-[30%]" : "top-[12%]",
+        ]}
+      >
+        <div class="flex h-4 items-center gap-1 bg-gray-200 px-2" aria-hidden="true">
+          <span class="h-1.5 w-1.5 rounded-full bg-gray-400" />
+          <span class="h-1.5 w-1.5 rounded-full bg-gray-400" />
+          <span class="h-1.5 w-1.5 rounded-full bg-gray-400" />
+        </div>
+        <img
+          src={main.src}
+          alt={main.alt}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-left-top"
+        />
+      </div>
+    )
+  }
+
+  {
+    cover.frame === "phone" && (
+      <div class="absolute inset-0 flex items-start justify-center gap-4 pt-[6%]">
+        {[main, second].filter(Boolean).map((img, i) => (
+          <div
+            class:list={[
+              "w-[29%] overflow-hidden rounded-[14px] border-4 border-gray-900 bg-gray-900 shadow-2xl",
+              i === 1 && "mt-[8%]",
+            ]}
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              width="320"
+              height="640"
+              loading="lazy"
+              decoding="async"
+              class="block w-full rounded-[10px]"
+            />
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>
