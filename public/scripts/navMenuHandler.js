@@ -1,33 +1,14 @@
+// Menú hamburguesa (móvil). La sección activa se marca en el servidor (NavBar.astro).
 function initNavMenu() {
   const hamburger = document.getElementById("hamburger");
   const navMenu = document.getElementById("navbar-default");
+  if (!hamburger || !navMenu) return;
 
-  if (hamburger) {
-    hamburger.onclick = function toggleMenu() {
-      navMenu?.classList.toggle("hidden");
-    };
-  }
-
-  const links = document.querySelectorAll(".nav-link");
-  const currentPath = window.location.pathname;
-
-  links.forEach((link) => {
-    if (link.getAttribute("href") === currentPath) {
-      link.classList.add(
-        "bg-blue-700",
-        "text-white",
-        "md:bg-transparent",
-        "md:text-blue-700"
-      );
-    } else {
-      link.classList.remove(
-        "bg-blue-700",
-        "text-white",
-        "md:bg-transparent",
-        "md:text-blue-700"
-      );
-    }
-  });
+  hamburger.onclick = function toggleMenu() {
+    const open = navMenu.classList.toggle("hidden") === false;
+    hamburger.setAttribute("aria-expanded", String(open));
+    hamburger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
 }
 
 // Ejecutar en la carga inicial del DOM

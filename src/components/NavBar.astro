@@ -1,15 +1,24 @@
 ---
 import { navData } from "@/utils/data/navData";
+
+// La sección activa se marca también en subpáginas (/articles/..., /projects/2)
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (itemPath: string) =>
+  itemPath === "/" ? path === "/" : path === itemPath || path.startsWith(itemPath + "/");
 ---
 
 <nav class="bg-white border-gray-200 px-3 sm:px-5 md:px-8">
   <div
     class="max-w-6xl flex flex-wrap items-center justify-between mx-auto py-4"
   >
-    <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
+    <a
+      href="/"
+      class="flex items-center space-x-3 rtl:space-x-reverse"
+      aria-label="Matias San Roman, inicio"
+    >
       <div class="relative flex items-center">
-        <img src="/icons/m.svg" class="h-10 absolute left-0" alt="M" />
-        <img src="/icons/s.svg" class="h-10 relative left-6" alt="S" />
+        <img src="/icons/m.svg" class="h-10 absolute left-0" alt="" />
+        <img src="/icons/s.svg" class="h-10 relative left-6" alt="" />
       </div>
     </a>
     <button
@@ -17,10 +26,10 @@ import { navData } from "@/utils/data/navData";
       type="button"
       class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
       aria-controls="navbar-default"
+      aria-label="Abrir menú"
       aria-expanded="false"
     >
-      <span class="sr-only">Open main menu</span>
-      <svg
+            <svg
         class="w-5 h-5"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
@@ -44,7 +53,13 @@ import { navData } from "@/utils/data/navData";
             <li>
               <a
                 href={item.path}
-                class="nav-link block py-2 px-6 rounded transition-all"
+                aria-current={isActive(item.path) ? "page" : undefined}
+                class:list={[
+                  "block rounded px-6 py-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700",
+                  isActive(item.path)
+                    ? "bg-blue-700 text-white"
+                    : "hover:bg-gray-100 md:hover:text-blue-700",
+                ]}
               >
                 {item.name}
               </a>
