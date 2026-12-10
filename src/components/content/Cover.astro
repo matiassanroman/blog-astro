@@ -1,13 +1,13 @@
 ---
-// Portada generada para las cards: título, tecnologías y un color propio.
+// Portada de las cards: hace de título. "Nombre: subtítulo" se muestra
+// con el nombre grande y el subtítulo debajo, más chico.
 interface Props {
   title: string;
-  tags?: string[];
   // Identificador estable (slug): un proyecto y su artículo comparten color
   colorKey?: string;
 }
 
-const { title, tags = [], colorKey = title } = Astro.props;
+const { title, colorKey = title } = Astro.props;
 
 const palette = [
   "#10b981", // verde
@@ -23,30 +23,35 @@ const palette = [
 // La misma clave siempre da el mismo color
 const hash = [...colorKey].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 2);
 const color = palette[hash % palette.length];
-const kicker = tags.slice(0, 2).join(" · ");
-// "Habit Check: app para…" -> "Habit Check" (el título completo va debajo)
-const coverTitle = title.split(":")[0].trim();
+
+const [name, ...rest] = title.split(":");
+const subtitle = rest.join(":").trim();
 ---
 
 <div
   class="relative flex aspect-video flex-col justify-end overflow-hidden bg-gray-900 p-5 text-white"
-  aria-hidden="true"
 >
   <div
     class="absolute inset-0 opacity-60"
     style={`background: radial-gradient(120% 90% at 100% 0%, ${color} 0%, transparent 60%);`}
+    aria-hidden="true"
   >
   </div>
-  <div class="relative mb-3 h-1.5 w-10 rounded" style={`background: ${color};`}>
+  <div
+    class="relative mb-3 h-1.5 w-10 rounded"
+    style={`background: ${color};`}
+    aria-hidden="true"
+  >
   </div>
-  {
-    kicker && (
-      <p class="relative mb-1.5 text-xs uppercase tracking-widest text-gray-300">
-        {kicker}
-      </p>
-    )
-  }
-  <p class="relative line-clamp-3 text-2xl font-semibold leading-tight">
-    {coverTitle}
-  </p>
+  <h3 class="relative line-clamp-3 text-2xl font-semibold leading-tight">
+    {name.trim()}
+    {
+      subtitle && (
+        <span class="sr-only">: </span>
+        <span class="mt-1.5 block text-base font-normal leading-snug text-gray-300 first-letter:uppercase">
+          {subtitle}
+        </span>
+      )
+    }
+  </h3>
 </div>

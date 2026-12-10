@@ -14,20 +14,15 @@ const { data, type } = Astro.props;
 <article
   class="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
 >
-  <Cover title={data.title} tags={data.tags} colorKey={data.articleHref} />
+  <Cover title={data.title} colorKey={data.articleHref} />
 
   <div class="flex flex-1 flex-col p-6">
-    <h3
-      class="text-xl font-semibold leading-snug tracking-tight text-gray-900 group-hover:text-blue-700"
-    >
-      {data.title}
-    </h3>
     {
       type === "article" && data.pubDate && (
-        <FormattedDate date={data.pubDate} />
+        <FormattedDate date={data.pubDate} class="" />
       )
     }
-    <p class="mt-3 text-sm leading-relaxed text-gray-600">
+    <p class="mt-2 text-sm leading-relaxed text-gray-600">
       {data.description}
     </p>
 
