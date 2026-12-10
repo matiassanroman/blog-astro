@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import PageBanner from "@/components/PageBanner.astro";
+import { navData } from "@/utils/data/navData";
+---
+
+<Layout title="Página no encontrada">
+  <PageBanner
+    title="Página no encontrada"
+    description="La dirección no existe o cambió de lugar. Podés seguir por alguna de estas secciones:"
+  />
+  <section class="px-3 py-10 sm:px-5 md:px-8">
+    <ul class="mx-auto flex max-w-6xl flex-wrap gap-3 px-3 sm:px-0">
+      {
+        navData.map((item) => (
+          <li>
+            <a
+              href={item.path}
+              class="block rounded-lg border border-gray-300 bg-white px-5 py-3 font-medium text-gray-900 shadow-sm transition-colors hover:border-blue-700 hover:text-blue-700"
+            >
+              {item.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>
