@@ -28,7 +28,7 @@ const { data, type, showFull } = Astro.props;
           </div>
         )
       }
-      <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-10 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
         {data.map((item) => <ContentCard data={item} type={type} />)}
       </div>
 
