@@ -4,6 +4,8 @@ export interface ContentItem {
   title: string;
   description: string;
   pubDate?: Date;
+  // Minutos de lectura (solo artículos)
+  readingTime?: number;
   tags: string[];
   href?: string;
   articleHref: string;

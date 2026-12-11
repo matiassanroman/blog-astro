@@ -4,14 +4,20 @@ import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 import FormattedDate from "@/components/FormattedDate.astro";
 import TagSelector from "@/components/TagSelector.astro";
+import { tagSlug } from "@/utils/functions";
 
+type Props = CollectionEntry<"articulo">["data"] & {
+  slug: string;
+  readingTime: number;
+};
+
+const { title, description, pubDate, tags, slug, readingTime } = Astro.props;
+
+// Recientes, sin el artículo que se está leyendo
 const posts = (await getCollection("articulo"))
+  .filter((post) => post.slug !== slug)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 4);
-
-type Props = CollectionEntry<"articulo">["data"];
-
-const { title, description, pubDate, tags } = Astro.props;
 ---
 
 <Layout
@@ -26,16 +32,21 @@ const { title, description, pubDate, tags } = Astro.props;
       <div class="flex flex-wrap gap-2 mb-3">
         {
           tags.map((tag) => (
-            <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800">
+            <a
+              href={`/articles/${tagSlug(tag)}`}
+              class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 transition-colors hover:bg-white"
+            >
               {tag}
-            </span>
+            </a>
           ))
         }
       </div>
       <h1 class="text-3xl sm:text-4xl font-bold mb-2">
         {title}
       </h1>
-      <FormattedDate date={pubDate} class="mt-6 text-gray-400" />
+      <p class="mt-6 text-sm text-gray-400">
+        <FormattedDate date={pubDate} class="" /> · {readingTime} min de lectura
+      </p>
     </div>
   </div>
 
@@ -69,12 +80,14 @@ const { title, description, pubDate, tags } = Astro.props;
           <ul class="list-none space-y-4">
             {
               posts.map((post) => (
-                <a
-                  href={`/articles/article/${post.slug}`}
-                  class="text-xs font-medium tracking-widest block px-4 py-1"
-                >
-                  {post.data.title}
-                </a>
+                <li>
+                  <a
+                    href={`/articles/article/${post.slug}`}
+                    class="text-xs font-medium tracking-widest block px-4 py-1 hover:text-blue-300"
+                  >
+                    {post.data.title}
+                  </a>
+                </li>
               ))
             }
           </ul>
@@ -84,9 +97,7 @@ const { title, description, pubDate, tags } = Astro.props;
           <h2 class="text-lg sm:text-xl font-semibold text-white mb-4">
             Etiquetas:
           </h2>
-          <ul class="list-none space-y-3">
-            <TagSelector />
-          </ul>
+          <TagSelector />
         </div>
       </div>
     </div>

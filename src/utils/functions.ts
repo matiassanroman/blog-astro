@@ -43,6 +43,13 @@ export const getDescription = (content: string, length = 100) => {
 };
 
 // Datos de un artículo para mostrarlo en una tarjeta
+// Minutos de lectura estimados (~200 palabras por minuto), sin contar código
+export const readingTime = (body: string) => {
+  const text = body.replace(/```[\s\S]*?```/g, " ").replace(/<[^>]+>/g, " ");
+  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  return Math.max(1, Math.round(words / 200));
+};
+
 export const articleToContentItem = (
   article: CollectionEntry<"articulo">
 ): ContentItem => ({
@@ -51,4 +58,5 @@ export const articleToContentItem = (
   description: article.data.description ?? getDescription(article.body),
   tags: article.data.tags,
   articleHref: article.slug,
+  readingTime: readingTime(article.body),
 });

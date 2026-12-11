@@ -33,7 +33,10 @@ const { data, type } = Astro.props;
     }
     {
       type === "article" && data.pubDate && (
-        <FormattedDate date={data.pubDate} class="text-zinc-500" />
+        <p class="text-sm text-zinc-500">
+          <FormattedDate date={data.pubDate} class="" />
+          {data.readingTime && <> · {data.readingTime} min de lectura</>}
+        </p>
       )
     }
     <p class="mt-2 text-sm leading-relaxed text-gray-600">
