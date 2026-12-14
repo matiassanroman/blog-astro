@@ -1,17 +1,57 @@
+---
+import { facts, skills } from "@/utils/data/about";
+---
+
 <section id="about" class="px-3 sm:px-5 md:px-8 py-5">
   <div class="mx-auto max-w-6xl bg-white rounded-lg shadow-lg p-6 md:p-8">
-    <div>
-      <h2 class="text-3xl sm:text-4xl font-semibold mb-6">Sobre mí</h2>
-      <p class="text-sm sm:text-sm lg:text-xl text-black">
-        He trabajado en la evolución y modernización de sistemas, automatización
-        de procesos y construcción de pipelines para transformar y disponibilizar
-        información. Cuento además con experiencia en Spring Boot, APIs REST,
-        Airflow, Databricks y Kibana.
+    <h2 class="text-3xl sm:text-4xl font-semibold mb-6">Sobre mí</h2>
+
+    <div class="space-y-4 text-sm sm:text-base lg:text-lg leading-relaxed text-gray-900">
+      <p>
+        Software Engineer con más de 7 años de experiencia en backend y datos,
+        la mayor parte en banca y medios de pago. En Banco Santander construyo
+        pipelines con Scala, Spark y Databricks, orquestados con Airflow, que
+        ponen datos a disposición de equipos funcionales y reguladores.
       </p>
-      <p class="mt-4 text-sm sm:text-sm lg:text-xl text-black">
-        En paralelo, desarrollo proyectos personales para experimentar con nuevas
-        tecnologías y seguir ampliando mis conocimientos.
+      <p>
+        Antes modernicé sistemas legacy hacia Java 8, Spring Boot y APIs REST, e
+        integré microservicios con Kafka. En el día a día trabajo con agentes de
+        IA como Claude Code y Devin: les delego tareas completas y superviso el
+        resultado.
+      </p>
+      <p>
+        En paralelo desarrollo proyectos personales para probar otras
+        tecnologías, como React Native o Next.js.
       </p>
     </div>
+
+    <!-- Datos rápidos -->
+    <dl class="mt-8 grid grid-cols-2 gap-4 border-y border-gray-200 py-5 md:grid-cols-4">
+      {
+        facts.map((fact) => (
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-gray-500">
+              {fact.label}
+            </dt>
+            <dd class="mt-1 font-semibold text-gray-900">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <!-- Habilidades -->
+    <h3 class="mt-8 text-xl font-semibold">Habilidades</h3>
+    <dl class="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
+      {
+        skills.map((group) => (
+          <div class="sm:flex sm:gap-3">
+            <dt class="shrink-0 text-sm font-semibold text-gray-900 sm:w-40">
+              {group.label}
+            </dt>
+            <dd class="text-sm text-gray-700">{group.items.join(" · ")}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>
