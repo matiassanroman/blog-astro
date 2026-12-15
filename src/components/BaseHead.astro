@@ -86,16 +86,4 @@ const imageURL = new URL(image, Astro.site);
   <!-- Transition -->
   <ClientRouter />
 
-  <!-- Vercel Web Analytics: sin cookies. Solo en producción; hay que activarlo
-       en el panel de Vercel (Project → Analytics → Enable). -->
-  {
-    import.meta.env.PROD && (
-      <>
-        <script is:inline>
-          window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-        </script>
-        <script is:inline defer src="/_vercel/insights/script.js"></script>
-      </>
-    )
-  }
 </head>
