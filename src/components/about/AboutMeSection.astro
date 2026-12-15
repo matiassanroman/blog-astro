@@ -1,7 +1,3 @@
----
-import { facts, skills } from "@/utils/data/about";
----
-
 <section id="about" class="px-3 sm:px-5 md:px-8 py-5">
   <div class="mx-auto max-w-6xl bg-white rounded-lg shadow-lg p-6 md:p-8">
     <h2 class="text-3xl sm:text-4xl font-semibold mb-6">Sobre mí</h2>
@@ -24,34 +20,5 @@ import { facts, skills } from "@/utils/data/about";
         tecnologías, como React Native o Next.js.
       </p>
     </div>
-
-    <!-- Datos rápidos -->
-    <dl class="mt-8 grid grid-cols-2 gap-4 border-y border-gray-200 py-5 md:grid-cols-4">
-      {
-        facts.map((fact) => (
-          <div>
-            <dt class="text-xs uppercase tracking-wider text-gray-500">
-              {fact.label}
-            </dt>
-            <dd class="mt-1 font-semibold text-gray-900">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-
-    <!-- Habilidades -->
-    <h3 class="mt-8 text-xl font-semibold">Habilidades</h3>
-    <dl class="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
-      {
-        skills.map((group) => (
-          <div class="sm:flex sm:gap-3">
-            <dt class="shrink-0 text-sm font-semibold text-gray-900 sm:w-40">
-              {group.label}
-            </dt>
-            <dd class="text-sm text-gray-700">{group.items.join(" · ")}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </div>
 </section>
