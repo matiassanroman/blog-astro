@@ -1,3 +1,3 @@
 export const SITE_NAME = "Matias San Roman";
 export const SITE_DESCRIPTION =
-  "Matias San Roman, Software Engineer con experiencia en desarrollo Backend y procesamiento de datos, principalmente con Scala, Spark, Java y SQL.";
+  "Matias San Roman, Software Engineer. Construyo pipelines de datos y servicios backend; aquí comparto mi experiencia, mis proyectos y lo que voy aprendiendo.";
