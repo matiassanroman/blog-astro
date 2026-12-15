@@ -1,5 +1,5 @@
 ---
-import { getAllTags } from "@/utils/functions";
+import { getAllTags, tagSlug } from "@/utils/functions";
 const tags = await getAllTags();
 ---
 
@@ -7,7 +7,7 @@ const tags = await getAllTags();
 <div class="flex justify-center gap-2 flex-wrap pt-8">
   {
     tags.map((tag) => (
-      <a href={`/articles/${tag.toLowerCase()}`}>
+      <a href={`/articles/${tagSlug(tag)}`}>
         <span class="block py-1 px-3 rounded bg-blue-50 text-blue-700 font-medium tracking-widest text-xs text-center">
           {tag}
         </span>

@@ -2,6 +2,7 @@
 import ContentItem from "@/components/content/ContentItem.astro";
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import { readingTime } from "@/utils/functions";
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection("articulo");
@@ -13,6 +14,6 @@ const post = Astro.props;
 const { Content } = await post.render();
 ---
 
-<ContentItem {...post.data}>
+<ContentItem {...post.data} slug={post.slug} readingTime={readingTime(post.body)}>
   <Content />
 </ContentItem>

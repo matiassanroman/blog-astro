@@ -1,11 +1,13 @@
 ---
 interface Props {
   date: Date;
+  class?: string;
 }
-const { date } = Astro.props;
+// class: margen y color (por defecto, para fondo blanco)
+const { date, class: className = "mt-6 text-zinc-500" } = Astro.props;
 ---
 
-<time datetime={date.toISOString()} class="mt-6 text-sm text-zinc-400">
+<time datetime={date.toISOString()} class:list={[className, "text-sm"]}>
   {
     date.toLocaleDateString("es-es", {
       year: "numeric",

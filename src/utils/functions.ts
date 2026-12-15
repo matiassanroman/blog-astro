@@ -1,4 +1,5 @@
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { ContentItem } from "@/utils/types/content";
 
 export async function getAllTags() {
   const posts = await getCollection("articulo");
@@ -12,10 +13,19 @@ export async function getAllTags() {
   );
 }
 
+// Convierte una etiqueta en un segmento de URL seguro: "GitHub Actions" -> "github-actions"
+export const tagSlug = (tag: string) =>
+  tag
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export async function getCollectionForTag(tag: string) {
   return (
     await getCollection("articulo", ({ data }) =>
-      data.tags.map((tagItem) => tagItem.toLowerCase()).includes(tag)
+      data.tags.some((tagItem) => tagSlug(tagItem) === tagSlug(tag))
     )
   ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
@@ -31,3 +41,22 @@ export const getDescription = (content: string, length = 100) => {
       .slice(0, length) + "..."
   );
 };
+
+// Datos de un artículo para mostrarlo en una tarjeta
+// Minutos de lectura estimados (~200 palabras por minuto), sin contar código
+export const readingTime = (body: string) => {
+  const text = body.replace(/```[\s\S]*?```/g, " ").replace(/<[^>]+>/g, " ");
+  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  return Math.max(1, Math.round(words / 200));
+};
+
+export const articleToContentItem = (
+  article: CollectionEntry<"articulo">
+): ContentItem => ({
+  title: article.data.title,
+  pubDate: article.data.pubDate,
+  description: article.data.description ?? getDescription(article.body),
+  tags: article.data.tags,
+  articleHref: article.slug,
+  readingTime: readingTime(article.body),
+});

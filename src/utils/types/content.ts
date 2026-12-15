@@ -1,9 +1,13 @@
+import type { ProjectCover } from "@/utils/data/project";
+
 export interface ContentItem {
-  image: string;
   title: string;
   description: string;
   pubDate?: Date;
+  // Minutos de lectura (solo artículos)
+  readingTime?: number;
   tags: string[];
   href?: string;
   articleHref: string;
+  cover?: ProjectCover;
 }

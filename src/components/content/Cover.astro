@@ -1,0 +1,46 @@
+---
+import { coverColor } from "@/utils/coverColor";
+
+// Portada de las cards: hace de título. "Nombre: subtítulo" se muestra
+// con el nombre grande y el subtítulo debajo, más chico.
+interface Props {
+  title: string;
+  // Identificador estable (slug): un proyecto y su artículo comparten color
+  colorKey?: string;
+}
+
+const { title, colorKey = title } = Astro.props;
+
+const color = coverColor(colorKey);
+
+const [name, ...rest] = title.split(":");
+const subtitle = rest.join(":").trim();
+---
+
+<div
+  class="relative flex aspect-video flex-col justify-end overflow-hidden bg-gray-900 p-5 text-white"
+>
+  <div
+    class="absolute inset-0 opacity-60"
+    style={`background: radial-gradient(120% 90% at 100% 0%, ${color} 0%, transparent 60%);`}
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="relative mb-3 h-1.5 w-10 rounded"
+    style={`background: ${color};`}
+    aria-hidden="true"
+  >
+  </div>
+  <h3 class="relative line-clamp-3 text-2xl font-semibold leading-tight">
+    {name.trim()}
+    {
+      subtitle && (
+        <span class="sr-only">: </span>
+        <span class="mt-1.5 block text-base font-normal leading-snug text-gray-300 first-letter:uppercase">
+          {subtitle}
+        </span>
+      )
+    }
+  </h3>
+</div>
