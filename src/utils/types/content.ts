@@ -6,6 +6,8 @@ export interface ContentItem {
   pubDate?: Date;
   // Minutos de lectura (solo artículos)
   readingTime?: number;
+  // Tipo de artículo: proyecto o técnico (solo artículos)
+  kind?: "proyecto" | "tecnico";
   tags: string[];
   href?: string;
   articleHref: string;

@@ -65,4 +65,5 @@ export const articleToContentItem = (
   tags: article.data.tags,
   articleHref: article.slug,
   readingTime: readingTime(article.body),
+  kind: article.data.kind,
 });
