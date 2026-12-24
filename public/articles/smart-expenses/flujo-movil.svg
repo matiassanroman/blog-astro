@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 712" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
   <title>Flujo de Smart Expenses</title>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#1d4ed8"/>
     </marker>
   </defs>
-  <rect width="360" height="760" rx="16" fill="#f9fafb"/>
+  <rect width="360" height="712" rx="16" fill="#f9fafb"/>
   <rect x="30" y="20" width="300" height="64" rx="12" fill="#111827"/>
   <text x="180" y="47" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">GitHub Actions</text>
   <text x="180" y="70" text-anchor="middle" fill="#d1d5db" font-size="14">todos los días a las 13:11 (Madrid)</text>
@@ -29,14 +29,13 @@
 
     <rect x="30" y="492" width="300" height="84" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
     <text x="180" y="522" fill="#1e3a8a" font-size="17" font-weight="600">4. Registrar</text>
-    <text x="180" y="548" fill="#374151">Google Sheets API, cuenta de servicio</text>
+    <text x="180" y="548" fill="#374151">agrega las filas en Google Sheets</text>
   </g>
   <g stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)">
     <path d="M180 240V264"/><path d="M180 352V376"/><path d="M180 464V488"/>
     <path d="M180 594V622"/>
   </g>
-  <rect x="30" y="628" width="300" height="50" rx="12" fill="#111827"/>
-  <text x="180" y="659" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Hoja de gastos al día</text>
-  <rect x="30" y="694" width="300" height="50" rx="12" fill="#fff" stroke="#d1d5db"/>
-  <text x="180" y="724" text-anchor="middle" fill="#374151" font-size="13.5">Aviso por correo si salió bien o mal</text>
+  <rect x="30" y="628" width="300" height="64" rx="12" fill="#111827"/>
+  <text x="180" y="654" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">5. Avisar</text>
+  <text x="180" y="677" text-anchor="middle" fill="#d1d5db" font-size="13.5">correo de GitHub Actions: todo bien o error</text>
 </svg>

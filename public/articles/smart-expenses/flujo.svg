@@ -35,19 +35,16 @@
 
     <rect x="710" y="182" width="206" height="104" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
     <text x="813" y="214" fill="#1e3a8a" font-size="16" font-weight="600">4. Registrar</text>
-    <text x="813" y="240" fill="#374151">Google Sheets API</text>
-    <text x="813" y="260" fill="#374151">con cuenta de servicio</text>
+    <text x="813" y="240" fill="#374151">agrega las filas en</text>
+    <text x="813" y="260" fill="#374151">Google Sheets</text>
   </g>
   <g stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)">
     <path d="M234 234H262"/><path d="M456 234H484"/><path d="M678 234H706"/>
   </g>
 
-  <!-- Salidas -->
-  <path d="M813 312V346" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
-  <rect x="690" y="350" width="246" height="50" rx="12" fill="#111827"/>
-  <text x="813" y="381" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">Hoja de gastos al día</text>
-
-  <path d="M139 312V346" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-  <rect x="24" y="350" width="400" height="50" rx="12" fill="#fff" stroke="#d1d5db"/>
-  <text x="224" y="381" text-anchor="middle" fill="#374151" font-size="14">GitHub Actions avisa por correo si salió bien o mal</text>
+  <!-- Cierre -->
+  <path d="M480 312V346" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="300" y="350" width="360" height="56" rx="12" fill="#111827"/>
+  <text x="480" y="374" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">5. Avisar</text>
+  <text x="480" y="394" text-anchor="middle" fill="#d1d5db" font-size="13">GitHub Actions me envía un correo: todo bien o error</text>
 </svg>

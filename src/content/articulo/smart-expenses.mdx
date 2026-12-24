@@ -6,10 +6,10 @@ tags: ["Python", "GitHub Actions", "Gmail", "Google Sheets"]
 kind: "proyecto"
 draft: true
 ficha:
-  problema: "Llevar el control de los gastos a mano: copiar cada pago de la tarjeta en una hoja de cálculo."
+  problema: "Anotar los gastos a mano: unos 20 minutos por semana entre revisar el extracto, cargarlo en una hoja y buscar el error cuando la suma no cuadraba."
   solucion: "Un proceso en Python que cada día lee los avisos de pago que el banco envía por correo, extrae fecha, importe y comercio, clasifica el gasto y lo carga en Google Sheets. Corre solo en GitHub Actions."
   stack: ["Python", "IMAP / Gmail", "Google Sheets API", "GitHub Actions"]
-  resultado: "Funciona todos los días desde noviembre de 2025, sin intervención manual."
+  resultado: "Corre todos los días desde noviembre de 2025 y registra entre 30 y 50 movimientos al mes sin que tenga que tocar nada."
   codigo: "https://github.com/matiassanroman/smart_expenses"
 ---
 
@@ -18,20 +18,22 @@ import Callout from "@/components/article/Callout.astro";
 
 ## El problema
 
-Cada vez que pago con la tarjeta, el banco me envía un correo con el importe y el comercio. Toda la información ya existía, pero para tener mis gastos ordenados tenía que copiarla a mano en una hoja de cálculo.
+Cada vez que pago con la tarjeta, el banco me envía un correo con el importe y el comercio. La información ya estaba ahí, pero para tener mis gastos ordenados tenía que pasarla a mano a una hoja de cálculo.
 
-**[Completar: cuánto tiempo te llevaba, cada cuánto lo hacías, qué pasaba cuando te olvidabas.]**
+Al principio intentaba anotar cada gasto en el momento. A veces podía; otras lo dejaba para después y terminaba olvidándolo. Entonces pasé a hacerlo una vez por semana: entrar al banco, revisar el extracto, cargar los movimientos y comprobar que la suma coincidiera. Eran unos 20 minutos, y cuando la suma no cuadraba tenía que revisar los movimientos uno por uno hasta encontrar el error.
 
-Quería que la hoja se mantuviera al día sola, sin depender de que yo me acordara.
+Quería que la hoja se mantuviera al día sola, sin depender de que me acordara ni de copiar números a mano.
 
 ## Cómo se ve
 
 El resultado es una hoja de Google Sheets que cada día suma los movimientos del día anterior, ya clasificados por categoría.
 
 <Figure
-  src="/projects/smart-expenses.webp"
-  alt="Hoja de cálculo con columnas Fecha, Categoría, Detalle e Importe y varios gastos cargados"
-  caption="La pestaña donde el proceso carga los gastos (datos de ejemplo)."
+  src="/articles/smart-expenses/hoja.webp"
+  alt="Hoja de cálculo con las columnas Fecha, Categoría, Detalle e Importe: siete gastos de comida afuera, transporte, suscripción, peluquería y otros, y el total al final"
+  caption="Ejemplo de la pestaña donde se cargan los gastos (datos ficticios)."
+  width={880}
+  height={412}
   framed
 />
 
@@ -40,15 +42,16 @@ El resultado es una hoja de Google Sheets que cada día suma los movimientos del
 <Figure
   src="/articles/smart-expenses/flujo.svg"
   srcMobile="/articles/smart-expenses/flujo-movil.svg"
-  alt="GitHub Actions lanza app.py todos los días a las 13:11. El script lee los correos del banco por IMAP, extrae fecha, importe y comercio, los clasifica por categoría y los registra en Google Sheets. Al terminar, GitHub Actions avisa por correo si salió bien o mal."
+  alt="GitHub Actions lanza app.py todos los días a las 13:11. El script lee los correos del banco por IMAP, extrae fecha, importe y comercio, los clasifica por categoría y los agrega en Google Sheets. Al terminar, GitHub Actions envía un correo indicando si todo salió bien o hubo un error."
 />
 
-1. **Disparo diario.** Un workflow de GitHub Actions ejecuta `app.py` todos los días a las 13:11, hora de Madrid. También se puede lanzar a mano.
-2. **Leer correos.** El script se conecta a Gmail por IMAP y busca los avisos del banco del día anterior, filtrando por remitente, asunto y fecha.
-3. **Extraer.** De cada correo saca la fecha, el importe y el comercio con expresiones regulares.
-4. **Clasificar.** Compara el comercio con una lista de palabras clave por categoría (transporte, suscripciones, comida…) definida en un archivo JSON. Lo que no coincide queda como "otros".
-5. **Registrar.** Agrega las filas a la hoja con la API de Google Sheets, autenticado con una cuenta de servicio.
-6. **Avisar.** GitHub Actions me envía un correo indicando si la ejecución terminó bien o con error.
+Un workflow de GitHub Actions ejecuta `app.py` todos los días a las 13:11, hora de Madrid (también se puede lanzar a mano). A partir de ahí:
+
+1. **Leer correos.** El script se conecta a Gmail por IMAP y busca los avisos del banco del día anterior, filtrando por remitente, asunto y fecha.
+2. **Extraer.** De cada correo saca la fecha, el importe y el comercio con expresiones regulares.
+3. **Clasificar.** Compara el comercio con una lista de palabras clave por categoría (transporte, suscripciones, comida…) definida en un archivo JSON. Lo que no coincide queda como "otros".
+4. **Registrar.** Agrega las filas a la hoja con la API de Google Sheets, autenticado con una cuenta de servicio.
+5. **Avisar.** GitHub Actions me envía un correo indicando si la ejecución terminó bien o con error.
 
 ## Decisiones técnicas
 
@@ -88,10 +91,12 @@ El código es público, pero las credenciales (correo, contraseña de aplicació
 
 ## Resultado
 
-**[Completar con datos reales: cuántos movimientos registra por mes, cuánto tiempo te ahorra, si tuvo que corregirse algo desde que corre.]**
+Desde noviembre de 2025 el proceso corre todos los días. Registra entre 30 y 50 movimientos al mes, según el mes, y me ahorra los 20 minutos semanales que dedicaba a cargarlos: más de una hora al mes.
+
+Además, ya no hay errores al copiar: los importes salen directamente de los correos del banco, así que no tengo que buscar por qué la suma no coincide.
 
 <Callout type="aprendizaje">
-  **[Completar: la lección principal. Por ejemplo, que un proceso que depende de correos de terceros tiene que esperar que el formato cambie, y avisar cuando algo no coincide.]**
+  Este proyecto me sirvió para automatizar un proceso real de punta a punta con Python y para armar un workflow programado en GitHub Actions, con secretos y avisos por correo. También aprendí que, cuando un proceso depende de correos de terceros, el formato puede cambiar sin que nadie avise: por eso el parser acepta varias variantes, y por eso el próximo paso es que avise cuando un correo no coincide con ninguna.
 </Callout>
 
 ## Próximos pasos
