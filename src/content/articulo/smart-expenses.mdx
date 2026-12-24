@@ -1,36 +1,101 @@
 ---
 title: "Smart Expenses: registrar gastos automáticamente desde el correo"
-description: "Automatización para procesar y clasificar movimientos bancarios a partir de correos electrónicos y registrarlos en Google Sheets."
+description: "Cómo automaticé el registro de mis gastos: un proceso en Python que lee los avisos del banco, clasifica cada pago y lo carga en Google Sheets todos los días."
 pubDate: "2026-12-09"
 tags: ["Python", "GitHub Actions", "Gmail", "Google Sheets"]
 kind: "proyecto"
 draft: true
+ficha:
+  problema: "Llevar el control de los gastos a mano: copiar cada pago de la tarjeta en una hoja de cálculo."
+  solucion: "Un proceso en Python que cada día lee los avisos de pago que el banco envía por correo, extrae fecha, importe y comercio, clasifica el gasto y lo carga en Google Sheets. Corre solo en GitHub Actions."
+  stack: ["Python", "IMAP / Gmail", "Google Sheets API", "GitHub Actions"]
+  resultado: "Funciona todos los días desde noviembre de 2025, sin intervención manual."
+  codigo: "https://github.com/matiassanroman/smart_expenses"
 ---
 
-## Resumen
+import Figure from "@/components/article/Figure.astro";
+import Callout from "@/components/article/Callout.astro";
 
-**Smart Expenses** es una automatización en Python que lee los correos de movimientos bancarios, los clasifica por categoría y los registra en Google Sheets. Se puede ejecutar a mano o automáticamente todos los días a las 20:00 (hora de Madrid) con GitHub Actions.
+## El problema
 
-<!-- TODO: contar por qué la hiciste y qué resultado te dio. -->
+Cada vez que pago con la tarjeta, el banco me envía un correo con el importe y el comercio. Toda la información ya existía, pero para tener mis gastos ordenados tenía que copiarla a mano en una hoja de cálculo.
+
+**[Completar: cuánto tiempo te llevaba, cada cuánto lo hacías, qué pasaba cuando te olvidabas.]**
+
+Quería que la hoja se mantuviera al día sola, sin depender de que yo me acordara.
+
+## Cómo se ve
+
+El resultado es una hoja de Google Sheets que cada día suma los movimientos del día anterior, ya clasificados por categoría.
+
+<Figure
+  src="/projects/smart-expenses.webp"
+  alt="Hoja de cálculo con columnas Fecha, Categoría, Detalle e Importe y varios gastos cargados"
+  caption="La pestaña donde el proceso carga los gastos (datos de ejemplo)."
+  framed
+/>
 
 ## Cómo funciona
 
-1. Se conecta al correo por **IMAP** y recupera los mensajes que coinciden con unos filtros (remitente, asunto y fecha).
-2. **Extrae** de cada correo los datos del gasto.
-3. **Clasifica** cada movimiento en una categoría según reglas predefinidas.
-4. **Registra** los resultados en una hoja de Google Sheets mediante una cuenta de servicio de Google.
+<Figure
+  src="/articles/smart-expenses/flujo.svg"
+  srcMobile="/articles/smart-expenses/flujo-movil.svg"
+  alt="GitHub Actions lanza app.py todos los días a las 13:11. El script lee los correos del banco por IMAP, extrae fecha, importe y comercio, los clasifica por categoría y los registra en Google Sheets. Al terminar, GitHub Actions avisa por correo si salió bien o mal."
+/>
 
-Un workflow de **GitHub Actions** lo ejecuta todos los días, así el registro de gastos se mantiene al día sin intervención manual.
+1. **Disparo diario.** Un workflow de GitHub Actions ejecuta `app.py` todos los días a las 13:11, hora de Madrid. También se puede lanzar a mano.
+2. **Leer correos.** El script se conecta a Gmail por IMAP y busca los avisos del banco del día anterior, filtrando por remitente, asunto y fecha.
+3. **Extraer.** De cada correo saca la fecha, el importe y el comercio con expresiones regulares.
+4. **Clasificar.** Compara el comercio con una lista de palabras clave por categoría (transporte, suscripciones, comida…) definida en un archivo JSON. Lo que no coincide queda como "otros".
+5. **Registrar.** Agrega las filas a la hoja con la API de Google Sheets, autenticado con una cuenta de servicio.
+6. **Avisar.** GitHub Actions me envía un correo indicando si la ejecución terminó bien o con error.
 
-<!-- TODO: decisiones técnicas, dificultades y qué aprendiste. -->
+## Decisiones técnicas
 
-## Tecnologías
+- **IMAP en lugar de la API de Gmail.** Con una contraseña de aplicación alcanza para leer el correo, sin configurar OAuth ni pantallas de consentimiento. Para un proceso que solo lee, es la opción más simple.
+- **Reglas en un JSON en lugar de un modelo.** Los comercios donde gasto se repiten, así que unas pocas palabras clave cubren casi todo. Además, el resultado es predecible y agregar una categoría es editar un archivo, sin tocar código.
+- **GitHub Actions en lugar de un servidor.** No tengo que mantener una máquina encendida: el workflow es gratis, guarda los secretos de forma segura y deja un log de cada ejecución.
+- **Cuenta de servicio de Google.** Permite escribir en la hoja sin iniciar sesión a mano: basta con compartir la hoja con la cuenta de servicio.
 
-- Python
-- IMAP / Gmail
-- Google Sheets API
-- GitHub Actions
+## Dificultades
 
-## Links
+### El banco cambió el formato de los correos
 
-- [Código en GitHub](https://github.com/matiassanroman/smart_expenses)
+En algún momento el banco cambió el texto de los avisos, y los correos nuevos ya no coincidían con lo que buscaba el parser. Además, no todos los movimientos son pagos; algunos son retenciones, con otra redacción. El parser tuvo que reconocer los dos formatos, el viejo y el nuevo, para cada caso:
+
+```python
+match = re.search(
+    r"(?:de que\s+(.+?)\s+ha realizado)"            # retención, formato nuevo
+    r"|(?:por parte de\s+(.+?)\s+con la tarjeta)"   # retención, formato viejo
+    r"|(?:tarjeta(?: acabada| terminada)?\s+en\s+\d{4}\s+en\s+([^.,]+))",  # pagos
+    text,
+    re.IGNORECASE,
+)
+detalle = next((g for g in match.groups() if g), None)
+```
+
+Cada alternativa captura el comercio en un grupo distinto, y me quedo con el primero que no esté vacío.
+
+### Secretos en un repositorio público
+
+El código es público, pero las credenciales (correo, contraseña de aplicación y clave de la cuenta de servicio) no pueden estarlo. El workflow las toma de los *secrets* de GitHub, crea los archivos de configuración solo durante la ejecución y los borra al terminar, aunque el proceso falle:
+
+```yaml
+- name: Cleanup sensitive files
+  if: always()
+  run: rm -rf secrets .env.local
+```
+
+## Resultado
+
+**[Completar con datos reales: cuántos movimientos registra por mes, cuánto tiempo te ahorra, si tuvo que corregirse algo desde que corre.]**
+
+<Callout type="aprendizaje">
+  **[Completar: la lección principal. Por ejemplo, que un proceso que depende de correos de terceros tiene que esperar que el formato cambie, y avisar cuando algo no coincide.]**
+</Callout>
+
+## Próximos pasos
+
+- **Evitar duplicados.** Si el workflow se ejecuta dos veces el mismo día, los gastos se cargan dos veces. Guardar un identificador de cada correo lo evitaría.
+- **Tests del parser** con ejemplos reales anonimizados de cada formato, para detectar enseguida si el banco cambia el texto.
+- **Avisar cuando un correo no coincide** con ningún formato, en lugar de ignorarlo en silencio.
