@@ -1,14 +1,11 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
 import LayoutPagination from "@/layouts/LayoutPagination.astro";
 import ContentList from "@/components/content/ContentList.astro";
-import { articleToContentItem } from "@/utils/functions";
+import { articleToContentItem, getPublishedArticles } from "@/utils/functions";
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const articles = (await getCollection("articulo")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  );
+  const articles = await getPublishedArticles();
 
   return paginate(articles, {
     pageSize: 6,

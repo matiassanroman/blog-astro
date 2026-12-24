@@ -3,6 +3,7 @@ import type { ContentItem } from "@/utils/types/content";
 import FormattedDate from "@/components/FormattedDate.astro";
 import Cover from "@/components/content/Cover.astro";
 import ProjectCover from "@/components/content/ProjectCover.astro";
+import { getPublishedArticles } from "@/utils/functions";
 
 interface Props {
   data: ContentItem;
@@ -10,6 +11,11 @@ interface Props {
 }
 
 const { data, type } = Astro.props;
+
+// Un proyecto muestra "ARTÍCULO" solo si su artículo está publicado
+const hasArticle =
+  type !== "project" ||
+  (await getPublishedArticles()).some((post) => post.slug === data.articleHref);
 ---
 
 <article
@@ -69,15 +75,19 @@ const { data, type } = Astro.props;
           )
         }
 
-        <a
-          transition:name={data.title.replace(/\s+/g, "-").toLowerCase()}
-          rel="noopener noreferrer"
-          href={`/articles/article/${data.articleHref}`}
-          class="text-sm font-medium underline underline-offset-4 transition-colors text-gray-900 hover:text-blue-700"
-        >
-          ARTÍCULO
-          <span class="ml-1 inline-block">↗</span>
-        </a>
+        {
+          hasArticle && (
+            <a
+              transition:name={data.title.replace(/\s+/g, "-").toLowerCase()}
+              rel="noopener noreferrer"
+              href={`/articles/article/${data.articleHref}`}
+              class="text-sm font-medium underline underline-offset-4 transition-colors text-gray-900 hover:text-blue-700"
+            >
+              ARTÍCULO
+              <span class="ml-1 inline-block">↗</span>
+            </a>
+          )
+        }
       </div>
     </div>
   </div>

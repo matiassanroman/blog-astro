@@ -1,10 +1,8 @@
 ---
-import { getCollection } from "astro:content";
 import ContentList from "@/components/content/ContentList.astro";
-import { articleToContentItem } from "@/utils/functions";
+import { articleToContentItem, getPublishedArticles } from "@/utils/functions";
 
-const articles = (await getCollection("articulo"))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+const articles = (await getPublishedArticles())
   .slice(0, 3)
   .map(articleToContentItem);
 ---
