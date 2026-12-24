@@ -1,0 +1,59 @@
+---
+// Clip corto sin sonido que se reproduce como un GIF. Si la persona pidió
+// reducir el movimiento, no arranca solo y muestra los controles.
+// <Video src="/articles/slug/demo.mp4" poster="/articles/slug/demo.webp" caption="..." width={1280} height={720} />
+interface Props {
+  src: string;
+  webm?: string;
+  poster?: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+  // Texto alternativo: qué se ve en el clip
+  label: string;
+}
+
+const { src, webm, poster, caption, width, height, label } = Astro.props;
+---
+
+<figure class="not-prose my-8">
+  <video
+    class="article-video mx-auto h-auto max-w-full rounded-lg border border-gray-200 shadow-sm"
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={poster}
+    width={width}
+    height={height}
+    aria-label={label}
+  >
+    {webm && <source src={webm} type="video/webm" />}
+    <source src={src} type="video/mp4" />
+  </video>
+  {
+    caption && (
+      <figcaption class="mt-3 text-center text-sm text-gray-600">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>
+
+<script>
+  function setupVideos() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll<HTMLVideoElement>(".article-video").forEach((video) => {
+      if (reduce) {
+        video.controls = true;
+        return;
+      }
+      // Solo se reproduce mientras está en pantalla
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => (video.controls = true));
+        else video.pause();
+      }).observe(video);
+    });
+  }
+  document.addEventListener("astro:page-load", setupVideos);
+</script>

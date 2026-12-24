@@ -1,0 +1,25 @@
+---
+// Nota destacada dentro del texto. <Callout type="aprendizaje">...</Callout>
+interface Props {
+  type?: "nota" | "aprendizaje" | "atencion";
+  title?: string;
+}
+
+const styles = {
+  nota: { label: "Nota", box: "border-blue-700 bg-blue-50", text: "text-blue-800" },
+  aprendizaje: { label: "Lo que aprendí", box: "border-emerald-700 bg-emerald-50", text: "text-emerald-800" },
+  atencion: { label: "Atención", box: "border-amber-600 bg-amber-50", text: "text-amber-800" },
+};
+
+const { type = "nota", title } = Astro.props;
+const style = styles[type];
+---
+
+<aside class:list={["not-prose my-6 rounded-r-lg border-l-4 px-5 py-4", style.box]}>
+  <p class:list={["text-xs font-semibold uppercase tracking-wider", style.text]}>
+    {title ?? style.label}
+  </p>
+  <div class="mt-1 text-sm leading-relaxed text-gray-800 sm:text-base [&_p+p]:mt-2 [&_code]:rounded [&_code]:bg-white [&_code]:px-1">
+    <slot />
+  </div>
+</aside>

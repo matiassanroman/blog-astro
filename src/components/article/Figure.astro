@@ -1,0 +1,42 @@
+---
+// Imagen o diagrama con epígrafe. Uso en MDX:
+// <Figure src="/articles/slug/diagrama.svg" alt="..." caption="..." width={800} height={400} />
+interface Props {
+  src: string;
+  // Versión para pantallas chicas (por ejemplo, un diagrama en vertical)
+  srcMobile?: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+  // Fondo y borde para capturas; sin marco para diagramas
+  framed?: boolean;
+}
+
+const { src, srcMobile, alt, caption, width, height, framed = false } = Astro.props;
+---
+
+<figure class="not-prose my-8">
+  <picture>
+    {srcMobile && <source media="(max-width: 639px)" srcset={srcMobile} />}
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      class:list={[
+        "mx-auto h-auto max-w-full",
+        framed && "rounded-lg border border-gray-200 shadow-sm",
+      ]}
+    />
+  </picture>
+  {
+    caption && (
+      <figcaption class="mt-3 text-center text-sm text-gray-600">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

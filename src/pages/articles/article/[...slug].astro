@@ -10,9 +10,9 @@ export const getStaticPaths = (async () => {
 
 const post = Astro.props;
 
-const { Content } = await post.render();
+const { Content, headings } = await post.render();
 ---
 
-<ContentItem {...post.data} slug={post.slug} readingTime={readingTime(post.body)}>
+<ContentItem {...post.data} slug={post.slug} readingTime={readingTime(post.body)} headings={headings}>
   <Content />
 </ContentItem>

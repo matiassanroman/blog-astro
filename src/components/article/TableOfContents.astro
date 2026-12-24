@@ -1,0 +1,33 @@
+---
+// Índice del artículo a partir de sus títulos: el nivel principal y el
+// siguiente con sangría (## y ###, o # y ## si el artículo usa #)
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const all = Astro.props.headings.filter((h) => h.depth <= 3);
+const top = Math.min(...all.map((h) => h.depth));
+const items = all.filter((h) => h.depth <= top + 1);
+---
+
+{
+  items.length > 2 && (
+    <ol class="space-y-2 text-sm">
+      {items.map((h) => (
+        <li class:list={[h.depth > top && "pl-4"]}>
+          <a
+            href={`#${h.slug}`}
+            class:list={[
+              "block leading-snug transition-colors hover:text-blue-700",
+              h.depth > top ? "text-gray-600" : "font-medium text-gray-900",
+            ]}
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}
