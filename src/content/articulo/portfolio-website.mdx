@@ -6,12 +6,11 @@ tags: ["Astro", "Tailwind CSS", "TypeScript", "MDX"]
 kind: "proyecto"
 draft: true
 ficha:
-  problema: "[Completar: qué te faltaba antes de tener el sitio. Ej.: un lugar propio donde mostrar experiencia, proyectos y lo que aprendes, más allá del CV y LinkedIn.]"
+  problema: "No tenía un lugar propio donde mostrar mi experiencia ni donde documentar los proyectos y lo que voy aprendiendo."
   solucion: "Un sitio estático con Astro que reúne experiencia, proyectos y artículos. El contenido vive en archivos TypeScript y MDX dentro del repositorio, y cada push a master lo publica en Vercel."
   stack: ["Astro", "TypeScript", "Tailwind CSS", "MDX", "Vercel"]
   resultado: "Un sitio estático con menos de 6 KB de JavaScript propio (comprimido) en la página de inicio. Publicar un artículo es escribir un archivo y hacer push."
   codigo: "https://github.com/matiassanroman/blog-astro"
-  demo: "https://matias-sanroman.vercel.app"
 ---
 
 import Figure from "@/components/article/Figure.astro";
@@ -19,7 +18,7 @@ import Callout from "@/components/article/Callout.astro";
 
 ## El problema
 
-**[Completar: por qué decidiste hacer un sitio propio. Por ejemplo: el CV en PDF y LinkedIn no alcanzan para mostrar proyectos y explicar cómo trabajas; querías un lugar donde contar qué haces y qué aprendes.]**
+Quería un lugar propio donde mostrar mi experiencia de una forma más completa y formal que un CV o un perfil en una red social. Además, quería seguir haciendo proyectos y aprendiendo cosas nuevas, y documentarlo: que otros puedan verlo y, a la vez, tener un registro del proceso al que volver si en el futuro necesito usarlo de nuevo.
 
 Empecé el sitio en diciembre de 2024 y lo fui mejorando por etapas: primero la página de inicio y la experiencia, después un rediseño con el CV descargable y, más tarde, los proyectos y los artículos.
 
@@ -74,7 +73,7 @@ No hay servidor ni base de datos: todo el contenido está en el repositorio y se
 
 ## Decisiones técnicas
 
-- **Astro y sitio estático.** El contenido cambia poco, así que no hace falta generarlo en cada visita. Astro envía HTML sin JavaScript por defecto; solo agregué el necesario para el menú móvil y las transiciones entre páginas. **[Completar: por qué elegiste Astro frente a otras opciones, si las evaluaste.]**
+- **Astro y sitio estático.** El contenido cambia poco, así que no hace falta generarlo en cada visita. Astro envía HTML sin JavaScript por defecto; solo agregué el necesario para el menú móvil y las transiciones entre páginas. Lo elegí porque está pensado para sitios estáticos y porque sus colecciones de contenido hacen muy simple crear y organizar artículos.
 - **El contenido como código.** Experiencia y proyectos están en archivos TypeScript tipados, y los artículos en una colección de contenido con un schema de [Zod](https://zod.dev). Así el editor marca los errores y todo queda versionado en git.
 - **MDX para los artículos.** Permite usar componentes propios dentro del texto: la ficha del proyecto, figuras con epígrafe y versión para móvil, videos cortos y notas destacadas.
 - **Tailwind CSS.** Estilos en el mismo componente, con el plugin de tipografía para el cuerpo de los artículos.
@@ -118,13 +117,7 @@ Al activar Vercel Web Analytics agregué el script a mano con la ruta de la docu
 - Todo el sitio se genera en segundos en cada despliegue.
 - Menos de 6 KB de JavaScript propio comprimido en la página de inicio (navegación y menú móvil).
 - Publicar un artículo es escribir un archivo MDX y hacer push a `master`.
-- **[Completar: algún dato de uso si lo tienes, por ejemplo visitas o contactos que llegaron por el sitio.]**
 
 <Callout type="aprendizaje">
-  **[Completar: qué aprendiste. Por ejemplo: a trabajar con un generador de sitios estáticos y colecciones de contenido tipadas, o que separar el contenido del diseño hace que agregar un artículo no requiera tocar código.]**
+  Este proyecto me sirvió para aprender a construir un sitio estático con Astro, escribir los artículos en Markdown organizados en colecciones de contenido y automatizar la publicación: cada push a `master` despliega el sitio en Vercel sin pasos manuales.
 </Callout>
-
-## Próximos pasos
-
-- **Más artículos**, tanto de proyectos como técnicos.
-- **[Completar: algo más que quieras sumar al sitio.]**
