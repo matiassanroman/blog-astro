@@ -11,15 +11,23 @@ interface Props {
 }
 
 const { data, type } = Astro.props;
+const isArticle = type === "article";
+const articleUrl = `/articles/article/${data.articleHref}`;
+const transitionName = data.title.replace(/\s+/g, "-").toLowerCase();
 
-// Un proyecto muestra "ARTÍCULO" solo si su artículo está publicado
+// Un proyecto muestra "Ver artículo" solo si su artículo está publicado
 const hasArticle =
-  type !== "project" ||
+  !isArticle &&
   (await getPublishedArticles()).some((post) => post.slug === data.articleHref);
+
+// La tarjeta de artículo es clickeable entera; la de proyecto tiene dos enlaces
+const Wrapper = isArticle ? "a" : "article";
 ---
 
-<article
-  class="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+<Wrapper
+  href={isArticle ? articleUrl : undefined}
+  transition:name={isArticle ? transitionName : undefined}
+  class="group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
 >
   {
     data.cover ? (
@@ -38,10 +46,17 @@ const hasArticle =
       )
     }
     {
-      type === "article" && data.pubDate && (
-        <p class="text-sm text-zinc-500">
-          <FormattedDate date={data.pubDate} class="" />
-          {data.readingTime && <> · {data.readingTime} min de lectura</>}
+      isArticle && data.pubDate && (
+        <p class="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
+          {data.kind && (
+            <span class="rounded-full bg-gray-900 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white">
+              {data.kind === "proyecto" ? "Proyecto" : "Técnico"}
+            </span>
+          )}
+          <span>
+            <FormattedDate date={data.pubDate} class="" />
+            {data.readingTime && <> · {data.readingTime} min de lectura</>}
+          </span>
         </p>
       )
     }
@@ -60,35 +75,32 @@ const hasArticle =
         }
       </div>
 
-      <div class="mt-10 flex items-center justify-between px-1">
-        {
-          type === "project" && (
+      {
+        !isArticle && (
+          <div class="mt-10 flex items-center justify-between px-1">
             <a
               href={data.href}
               target="_blank"
               rel="noopener noreferrer"
               class="text-sm font-medium underline underline-offset-4 transition-colors text-gray-900 hover:text-blue-700"
             >
-              PROYECTO
+              Ver código
               <span class="ml-1 inline-block">↗</span>
             </a>
-          )
-        }
 
-        {
-          hasArticle && (
-            <a
-              transition:name={data.title.replace(/\s+/g, "-").toLowerCase()}
-              rel="noopener noreferrer"
-              href={`/articles/article/${data.articleHref}`}
-              class="text-sm font-medium underline underline-offset-4 transition-colors text-gray-900 hover:text-blue-700"
-            >
-              ARTÍCULO
-              <span class="ml-1 inline-block">↗</span>
-            </a>
-          )
-        }
-      </div>
+            {hasArticle && (
+              <a
+                transition:name={transitionName}
+                href={articleUrl}
+                class="text-sm font-medium underline underline-offset-4 transition-colors text-gray-900 hover:text-blue-700"
+              >
+                Ver artículo
+                <span class="ml-1 inline-block">→</span>
+              </a>
+            )}
+          </div>
+        )
+      }
     </div>
   </div>
-</article>
+</Wrapper>
