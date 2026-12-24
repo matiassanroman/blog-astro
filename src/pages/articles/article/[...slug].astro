@@ -1,11 +1,10 @@
 ---
 import ContentItem from "@/components/content/ContentItem.astro";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
-import { readingTime } from "@/utils/functions";
+import { getPublishedArticles, readingTime } from "@/utils/functions";
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection("articulo");
+  const posts = await getPublishedArticles();
   return posts.map((post) => ({ params: { slug: post.slug }, props: post }));
 }) satisfies GetStaticPaths;
 

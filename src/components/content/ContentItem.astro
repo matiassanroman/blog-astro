@@ -1,10 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
 import FormattedDate from "@/components/FormattedDate.astro";
 import TagSelector from "@/components/TagSelector.astro";
-import { tagSlug } from "@/utils/functions";
+import { getPublishedArticles, tagSlug } from "@/utils/functions";
 
 type Props = CollectionEntry<"articulo">["data"] & {
   slug: string;
@@ -14,9 +13,8 @@ type Props = CollectionEntry<"articulo">["data"] & {
 const { title, description, pubDate, tags, slug, readingTime } = Astro.props;
 
 // Recientes, sin el artículo que se está leyendo
-const posts = (await getCollection("articulo"))
+const posts = (await getPublishedArticles())
   .filter((post) => post.slug !== slug)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 4);
 ---
 

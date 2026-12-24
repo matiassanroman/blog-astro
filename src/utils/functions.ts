@@ -1,8 +1,16 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { ContentItem } from "@/utils/types/content";
 
+// Artículos publicados, del más nuevo al más viejo. Los borradores solo se ven
+// en desarrollo (npm run dev).
+export async function getPublishedArticles() {
+  return (
+    await getCollection("articulo", ({ data }) => import.meta.env.DEV || !data.draft)
+  ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
 export async function getAllTags() {
-  const posts = await getCollection("articulo");
+  const posts = await getPublishedArticles();
   return Array.from(
     new Set(
       posts
@@ -23,11 +31,9 @@ export const tagSlug = (tag: string) =>
     .replace(/^-|-$/g, "");
 
 export async function getCollectionForTag(tag: string) {
-  return (
-    await getCollection("articulo", ({ data }) =>
-      data.tags.some((tagItem) => tagSlug(tagItem) === tagSlug(tag))
-    )
-  ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return (await getPublishedArticles()).filter(({ data }) =>
+    data.tags.some((tagItem) => tagSlug(tagItem) === tagSlug(tag))
+  );
 }
 
 export const getDescription = (content: string, length = 100) => {

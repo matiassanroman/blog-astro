@@ -3,6 +3,8 @@ title: "Smart Expenses: registrar gastos automáticamente desde el correo"
 description: "Automatización para procesar y clasificar movimientos bancarios a partir de correos electrónicos y registrarlos en Google Sheets."
 pubDate: "2026-12-09"
 tags: ["Python", "GitHub Actions", "Gmail", "Google Sheets"]
+kind: "proyecto"
+draft: true
 ---
 
 ## Resumen
