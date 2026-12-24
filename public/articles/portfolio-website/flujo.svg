@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
+  <title>Cómo se publica este sitio</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="16" fill="#f9fafb"/>
+
+  <!-- Disparador -->
+  <rect x="300" y="24" width="360" height="64" rx="12" fill="#111827"/>
+  <text x="480" y="51" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">1. Escribir y subir a master</text>
+  <text x="480" y="73" text-anchor="middle" fill="#d1d5db" font-size="13">artículo en MDX o datos en TypeScript</text>
+  <path d="M480 88V128" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- Contenedor build -->
+  <rect x="24" y="136" width="912" height="176" rx="14" fill="#fff" stroke="#d1d5db" stroke-dasharray="6 5"/>
+  <text x="44" y="162" fill="#6b7280" font-size="13" font-weight="600">Vercel ejecuta npm run build (Astro)</text>
+
+  <g font-size="13" text-anchor="middle">
+    <rect x="44" y="182" width="270" height="104" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="179" y="214" fill="#1e3a8a" font-size="16" font-weight="600">2. Validar</text>
+    <text x="179" y="240" fill="#374151">el frontmatter con un schema;</text>
+    <text x="179" y="260" fill="#374151">si falta un campo, el build falla</text>
+
+    <rect x="345" y="182" width="270" height="104" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="480" y="214" fill="#1e3a8a" font-size="16" font-weight="600">3. Filtrar</text>
+    <text x="480" y="240" fill="#374151">los artículos en borrador</text>
+    <text x="480" y="260" fill="#374151">no llegan a producción</text>
+
+    <rect x="646" y="182" width="270" height="104" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="781" y="214" fill="#1e3a8a" font-size="16" font-weight="600">4. Generar</text>
+    <text x="781" y="240" fill="#374151">páginas HTML estáticas,</text>
+    <text x="781" y="260" fill="#374151">sitemap y RSS</text>
+  </g>
+  <g stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M314 234H341"/><path d="M615 234H642"/>
+  </g>
+
+  <!-- Cierre -->
+  <path d="M480 312V346" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="300" y="350" width="360" height="56" rx="12" fill="#111827"/>
+  <text x="480" y="374" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">5. Publicar</text>
+  <text x="480" y="394" text-anchor="middle" fill="#d1d5db" font-size="13">el sitio estático queda en línea en Vercel</text>
+</svg>

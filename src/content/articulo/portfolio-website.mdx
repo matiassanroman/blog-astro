@@ -1,0 +1,130 @@
+---
+title: "Portfolio Website: este sitio, hecho con Astro"
+description: "Cómo armé mi portfolio y blog: un sitio estático con Astro, artículos en MDX validados con un schema y publicación automática en Vercel con cada push."
+pubDate: "2026-12-09"
+tags: ["Astro", "Tailwind CSS", "TypeScript", "MDX"]
+kind: "proyecto"
+draft: true
+ficha:
+  problema: "[Completar: qué te faltaba antes de tener el sitio. Ej.: un lugar propio donde mostrar experiencia, proyectos y lo que aprendes, más allá del CV y LinkedIn.]"
+  solucion: "Un sitio estático con Astro que reúne experiencia, proyectos y artículos. El contenido vive en archivos TypeScript y MDX dentro del repositorio, y cada push a master lo publica en Vercel."
+  stack: ["Astro", "TypeScript", "Tailwind CSS", "MDX", "Vercel"]
+  resultado: "Un sitio estático con menos de 6 KB de JavaScript propio (comprimido) en la página de inicio. Publicar un artículo es escribir un archivo y hacer push."
+  codigo: "https://github.com/matiassanroman/blog-astro"
+  demo: "https://matias-sanroman.vercel.app"
+---
+
+import Figure from "@/components/article/Figure.astro";
+import Callout from "@/components/article/Callout.astro";
+
+## El problema
+
+**[Completar: por qué decidiste hacer un sitio propio. Por ejemplo: el CV en PDF y LinkedIn no alcanzan para mostrar proyectos y explicar cómo trabajas; querías un lugar donde contar qué haces y qué aprendes.]**
+
+Empecé el sitio en diciembre de 2024 y lo fui mejorando por etapas: primero la página de inicio y la experiencia, después un rediseño con el CV descargable y, más tarde, los proyectos y los artículos.
+
+## Cómo se ve
+
+La página de inicio resume quién soy y lleva a las tres secciones principales: experiencia, proyectos y artículos.
+
+<Figure
+  src="/articles/portfolio-website/inicio.webp"
+  alt="Página de inicio del sitio: menú con Inicio, Experiencia, Proyectos y Artículos; foto, nombre, el título Data Engineer & Backend Developer, accesos al CV, GitHub, LinkedIn y contacto, y debajo la sección Sobre mí"
+  caption="Página de inicio en escritorio."
+  width={1440}
+  height={900}
+  framed
+/>
+
+Cada artículo de proyecto empieza con una ficha que resume el problema, la solución, el resultado y el stack, y tiene un índice para saltar a cada sección.
+
+<Figure
+  src="/articles/portfolio-website/articulo.webp"
+  alt="Página de un artículo de proyecto: encabezado oscuro con el título y las etiquetas, una ficha con Problema, Qué hice, Resultado y Stack, y a la derecha el índice En este artículo"
+  caption="Un artículo de proyecto en escritorio."
+  width={1440}
+  height={1100}
+  framed
+/>
+
+<Figure
+  src="/articles/portfolio-website/articulo-movil.webp"
+  alt="El mismo artículo en un móvil: el encabezado y la ficha ocupan todo el ancho y el menú se reduce a un botón"
+  caption="El mismo artículo en móvil."
+  width={375}
+  height={760}
+  framed
+/>
+
+## Cómo funciona
+
+No hay servidor ni base de datos: todo el contenido está en el repositorio y se convierte en páginas HTML al publicar.
+
+<Figure
+  src="/articles/portfolio-website/flujo.svg"
+  srcMobile="/articles/portfolio-website/flujo-movil.svg"
+  alt="Al subir un artículo en MDX o datos en TypeScript a master, Vercel ejecuta el build de Astro: valida el frontmatter con un schema, descarta los borradores y genera las páginas HTML, el sitemap y el RSS. Al final, el sitio estático queda en línea en Vercel."
+/>
+
+1. **Escribir y subir.** La experiencia y los proyectos son datos en archivos TypeScript; cada artículo es un archivo MDX. Al hacer push a `master`, Vercel inicia el despliegue.
+2. **Validar.** Astro comprueba el frontmatter de cada artículo contra un schema: si falta el título o una fecha no es válida, el build falla y no se publica nada roto.
+3. **Filtrar.** Los artículos marcados como borrador se ven en desarrollo, pero no llegan a producción.
+4. **Generar.** Astro crea una página HTML por sección, artículo, etiqueta y página del listado, además del sitemap y el feed RSS.
+5. **Publicar.** Vercel sirve el resultado como archivos estáticos.
+
+## Decisiones técnicas
+
+- **Astro y sitio estático.** El contenido cambia poco, así que no hace falta generarlo en cada visita. Astro envía HTML sin JavaScript por defecto; solo agregué el necesario para el menú móvil y las transiciones entre páginas. **[Completar: por qué elegiste Astro frente a otras opciones, si las evaluaste.]**
+- **El contenido como código.** Experiencia y proyectos están en archivos TypeScript tipados, y los artículos en una colección de contenido con un schema de [Zod](https://zod.dev). Así el editor marca los errores y todo queda versionado en git.
+- **MDX para los artículos.** Permite usar componentes propios dentro del texto: la ficha del proyecto, figuras con epígrafe y versión para móvil, videos cortos y notas destacadas.
+- **Tailwind CSS.** Estilos en el mismo componente, con el plugin de tipografía para el cuerpo de los artículos.
+- **Vercel.** Publica cada push a `master` sin configurar nada más, y su analítica funciona sin cookies, así que el sitio no necesita aviso de consentimiento.
+
+## Dificultades
+
+### Borradores publicados por error
+
+Los artículos de los proyectos empezaron como borradores con notas pendientes, pero no había forma de ocultarlos: todo lo que estaba en la carpeta se publicaba. Agregué un campo `draft` al schema y una sola función que usan todas las páginas (listados, etiquetas, RSS) para obtener los artículos:
+
+```ts
+export async function getPublishedArticles() {
+  return (
+    await getCollection("articulo", ({ data }) => import.meta.env.DEV || !data.draft)
+  ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+```
+
+En desarrollo se ven todos; en producción, solo los publicados.
+
+### Una clave de Tailwind que anulaba los anchos
+
+Los contenedores no respetaban las clases `max-w-*`. La causa era que la configuración definía `maxWidth` directamente en `theme` y no dentro de `extend`, así que reemplazaba toda la escala de Tailwind en lugar de sumarle dos valores:
+
+```js
+theme: {
+  extend: { /* ... */ },
+  maxWidth: { "content-size": "729.44px", "article-size": "1028px" }, // reemplaza la escala
+},
+```
+
+Como esos dos valores no se usaban, bastó con quitarlos.
+
+### La analítica que no cargaba
+
+Al activar Vercel Web Analytics agregué el script a mano con la ruta de la documentación, pero devolvía 404. Vercel genera una ruta propia para cada proyecto al desplegar, así que la solución fue usar el componente oficial `@vercel/analytics`, que la resuelve solo.
+
+## Resultado
+
+- Todo el sitio se genera en segundos en cada despliegue.
+- Menos de 6 KB de JavaScript propio comprimido en la página de inicio (navegación y menú móvil).
+- Publicar un artículo es escribir un archivo MDX y hacer push a `master`.
+- **[Completar: algún dato de uso si lo tienes, por ejemplo visitas o contactos que llegaron por el sitio.]**
+
+<Callout type="aprendizaje">
+  **[Completar: qué aprendiste. Por ejemplo: a trabajar con un generador de sitios estáticos y colecciones de contenido tipadas, o que separar el contenido del diseño hace que agregar un artículo no requiera tocar código.]**
+</Callout>
+
+## Próximos pasos
+
+- **Más artículos**, tanto de proyectos como técnicos.
+- **[Completar: algo más que quieras sumar al sitio.]**
